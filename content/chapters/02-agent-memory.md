@@ -8,7 +8,7 @@ summary: >
   An agent forgets everything when the window closes. A second brain is the
   durable half of the system: structured, linked notes the agent reads back on
   demand, so accumulated thinking outlives any single conversation.
-updated: 2026-11-18
+updated: 2026-12-14
 sources:
   - title: "The Agent Memory Problem, and Why It Matters"
     url: "https://talirezun.substack.com/p/the-agent-memory-problem-and-why"
@@ -74,6 +74,16 @@ sources:
     publication: "Substack"
     date: 2026-11-16
     sections: ["what-a-second-brain-is", "retrieval", "what-broke"]
+  - title: "Knowledge Accumulates, State Supersedes: Structuring and Carrying Context for Multi-Session, Multi-Harness AI Agent Work"
+    url: "https://github.com/talirezun/the-curator/blob/main/research/articles/knowledge-accumulates-state-supersedes.md"
+    publication: "Research paper"
+    date: 2026-10-11
+    sections: ["four-layers", "knowledge-immortality"]
+  - title: "Constellation: An Answer You Can See"
+    url: "https://talirezun.substack.com/p/constellation-an-answer-you-can-see"
+    publication: "Substack"
+    date: 2026-12-09
+    sections: ["what-a-second-brain-is", "retrieval"]
 related: ["context-engineering", "coding-agents"]
 tags: ["agent-memory", "second-brain", "knowledge-management", "mcp"]
 ---
@@ -124,7 +134,7 @@ The test I teach for where something belongs is four questions. Would it still b
 
 A folder of markdown files on your own machine that an AI keeps organised. You drop in a PDF, an article or a text file, and it reads the source and writes an interlinked wiki out of it: entity pages for the people, tools and companies, concept pages for the ideas, and a summary page for the source itself. Roughly five to fifteen linked pages per source. Drop in something on the same subject a month later and it updates the existing pages rather than creating near-duplicates, so the wiki gets denser rather than just bigger.
 
-The tool I built for this is The Curator. It is open source, MIT apart from ten source-available Shared Brain backend files, it runs on your own machine as a Mac app or a local server, and the files it writes are ordinary markdown that Obsidian opens natively. Nothing about the format is proprietary and nothing is locked in. If the project disappeared tomorrow you would still have a folder of readable notes.
+The tool I built for this is The Curator. It is open source, MIT apart from ten source-available Shared Brain backend files, it runs on your own machine as a desktop app on macOS and Windows or a local server on Linux, and the files it writes are ordinary markdown that Obsidian opens natively. Nothing about the format is proprietary and nothing is locked in. If the project disappeared tomorrow you would still have a folder of readable notes.
 
 Two things about it that people get wrong, and I would rather state them plainly than let the marketing version stand.
 
@@ -140,7 +150,7 @@ On that pricing document, twenty-nine facts worth keeping, the cheapest model I 
 
 ## How does the model actually reach the notes? {#retrieval}
 
-Through an MCP server that exposes the wiki to a frontier model as a set of tools. Twenty-four of them as of version 3.64.2 in September 2026, of which seven change anything on disk and the rest only read. In August it was twenty, with five that wrote. The read side is the part that matters: writing knowledge through an agent is a convenience, reading context through one is the product. The model can list domains, pull an index, search across the wiki, read a specific page, and then, if you let it, write findings back. Once that bridge is connected, the model is not being handed a pile of documents. It is navigating a structure.
+Through an MCP server that exposes the wiki to a frontier model as a set of tools. Twenty-four of them, of which seven change anything on disk and the rest only read. In August 2026 it was twenty, with five that wrote. The read side is the part that matters: writing knowledge through an agent is a convenience, reading context through one is the product. The model can list domains, pull an index, search across the wiki, read a specific page, and then, if you let it, write findings back. Once that bridge is connected, the model is not being handed a pile of documents. It is navigating a structure.
 
 The graph-native tools are the ones that justify the whole architecture, because they answer questions a flat index cannot answer at all.
 
@@ -148,9 +158,13 @@ The graph-native tools are the ones that justify the whole architecture, because
 
 Reading back turned out to have its own version of the numbers problem. The chat inside the app reads a fixed budget per question, about sixty kilobytes, like a desk with room for only so many pages, and one very large page could fill the whole desk so that the small page holding the answer was never opened. It now reads Key Facts first, and when the desk fills it reads big pages in part: the title, the facts and the sections that match the question. Agent search had the same bias, big pages winning because they were big. It now ranks by relevance and handles exact names, version strings, prices and percentages, and on a set of 246 questions the right page came first 215 times, up from 113. In the chat, correct answers out of 636 rose from 421 to 469 on one model and from 386 to 440 on another.
 
+At a few thousand pages, reading back needed a second step as well. No model can read 3,500 pages for every question, so in-app Ask was rebuilt as a two-step loop in December 2026: a fast planning model reads a compact card for every page (kind, title, dates and first line) and picks the pages that answer the question with a short reason, and then your chosen model reads those pages in order within its budget and writes the answer. Tested on a copy of my own 3,500-page articles brain across 31 reference questions (facts, timelines, contradictions, bridges and open gaps), a single in-app Ask came out level with a frontier model doing multi-step research over the MCP, at a few cents and about twenty-four seconds per question, while the cheaper default model was faster and less complete at roughly 14 of 31. One test set on one brain, so treat it as how the options compared rather than a guarantee.
+
+The December release also put a three-dimensional map (Constellation, called the Map on screen) right beside Ask. Ask a question and the map lights up the exact pages the answer read and quoted, numbered to match the Sources list, while everything else fades. It requires no extra AI call and renders locally on your computer. What that adds is the shape of the evidence: whether an answer comes from one tight cluster or scattered pages, which pages were read and left out, and which quoted page wears a dashed ring because nothing links to it. You can lasso up to two hundred pages to ask only about that cluster with the read scope and price shown before you pay, trace the link path between two notes for free, and save the Q&A back to the wiki as a linked research page. The honest limits: one domain per question, the map is a human view only (agents still work through the twenty-four MCP tools, not the picture), and it has been measured at about 3,500 pages and designed for 10,000 to 20,000.
+
 The working query pattern is boring and it is the right one: list the domains, pull the index, search, then read the specific nodes that matter. Cheap traversal first, expensive full reads last. It is the same just-in-time discipline from the previous chapter, applied to notes instead of code.
 
-For scale, my own articles domain sits at roughly three thousand three hundred nodes and fifteen thousand edges as of mid-2026, built by ingesting sources over about six months. The bridge itself is a local process that needs no network of its own, so an MCP client on the same machine can read the wiki without anything leaving it, which matters if the material is sensitive. What is not available yet is running the ingestion and the chat on a local model. That provider row exists in Settings and is marked unavailable, and I would rather say so than let a runs-entirely-locally impression stand.
+For scale, my own articles domain sits at roughly three thousand five hundred pages and fifteen thousand edges as of December 2026, built by ingesting sources over about eight months. The bridge itself is a local process that needs no network of its own, so an MCP client on the same machine, including a local open-weight model running through OpenCode or LM Studio, can read the wiki without anything leaving it, which matters if the material is sensitive. What is not available yet is running the app's own ingestion and Ask calls on a local model. That provider row exists in Settings and is marked unavailable, and I would rather say so than let a runs-entirely-locally impression stand.
 
 The same bridge now carries working state as well as knowledge, and that introduces a problem the wiki never had. State can arrive over sync from another machine, or be written by somebody else inside a shared brain, so it has to be treated as data rather than as orders. The store escapes text that tries to impersonate the operator and defangs URLs and shell pipes on the way in and on the way out. That last rule came from a measurement rather than a theory: planted state containing a piped shell install was never executed by a model, but in three runs out of ten it was relayed to me as a recommended next step. No sanitiser can check whether a claim is true. An instruction found in state is a note from a peer, not an order.
 

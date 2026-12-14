@@ -8,7 +8,7 @@ summary: >
   Context engineering is the continuous work of deciding what an agent sees,
   and when. It runs through every phase of a build rather than just the first
   one, and it is where most agent work quietly fails.
-updated: 2026-09-30
+updated: 2026-12-14
 sources:
   - title: "Behind the Curtain: The Three-Phase Process I Use to Build Every AI-Coded Product"
     url: "https://talirezun.substack.com/p/behind-the-curtain-the-three-phase"
@@ -66,6 +66,11 @@ sources:
     url: "https://talirezun.substack.com/p/the-right-context-not-all-of-it"
     publication: "Substack"
     date: 2026-09-30
+    sections: ["what-to-load", "continuity"]
+  - title: "Knowledge Accumulates, State Supersedes: Structuring and Carrying Context for Multi-Session, Multi-Harness AI Agent Work"
+    url: "https://github.com/talirezun/the-curator/blob/main/research/articles/knowledge-accumulates-state-supersedes.md"
+    publication: "Research paper"
+    date: 2026-10-11
     sections: ["what-to-load", "continuity"]
 related: ["agent-memory", "coding-agents"]
 tags: ["context-engineering", "ai-agents", "methodology"]
@@ -157,7 +162,7 @@ The budget I work to is that a session should start near ten percent of the wind
 
 The biggest consumer of that starting budget is usually not the project. It is the harness. Its own system prompt, its tool definitions, the tool lists of every MCP server you have connected, its instruction files and skills, all load before your project says a word. On the project I measured at the end of September 2026, my estimate of the harness's share was about a hundred and twenty thousand tokens of a million-token window. Everything the project itself sent at session start, the brief, the latest handoff, a few journal lines and an index of nine documents, came to about nine and a half thousand, roughly one percent. Together about thirteen percent, right at the edge of what I aim for. The harness figure is my estimate rather than a measurement, and Claude Code's `/context` command shows the real one, which is worth running once just to be surprised by it. On that project I had marked nothing read first at all, and the brief tells the agent which document to open for which kind of work. If the harness took less, I could afford a read-first document or two.
 
-One trap sits underneath that. Some harnesses do not put an oversized tool reply into the window at all. Claude Code by default caps an MCP tool's output at twenty-five thousand tokens, and above that it saves the result to a file and hands the agent a file path instead of the text. A large start that looked as though it fit was often never in the model's window. So a big bootstrap has to arrive in pages below that ceiling, whole documents only, with the agent calling until it has every page.
+One trap sits underneath that. Some harnesses do not put an oversized tool reply into the window at all. Claude Code by default caps an MCP tool's output at twenty-five thousand tokens, and above that it saves the result to a file and hands the agent a file path instead of the text. A large start that looked as though it fit was often never in the model's window. So a big bootstrap has to arrive in pages below that ceiling, at most about twenty thousand tokens per page, whole documents only, with the agent calling until it has every page. In the design study for The Curator I also set explicit store bounds: each canonical document capped at 512 KB, a project's canonical set budgeted at 200 KB (with over-budget projects accepted and disclosed rather than silently trimmed), and explicit reading-budget presets from Index only up to Max so the opening cost stays visible.
 
 ## Why does an agent drift, and where does it start? {#how-it-fails}
 
@@ -215,7 +220,7 @@ Until recently this section ended with an admission that none of it was automate
 
 The handoff no longer gets written by hand. The orchestrator saves working state through an MCP store as it goes, and a fresh session, on a different model or a different harness or a different machine, starts with one sentence: read the working state for this scope and carry on. What that removes is not mainly the twenty minutes at the end. It is a single point of failure sitting at the worst possible position in the process, because the model being asked to compress an entire session into one perfect document was the model nearest its context limit, with its judgement already sliding.
 
-What is not solved is the capture. Nothing forces a save before a session ends, so it is still discipline rather than machinery. Miss one and the next read returns the previous state: stale, never corrupted, and nothing that was saved is lost. Failing in that direction is the argument for leaving it advisory rather than wiring in enforcement. A forced save could produce a handoff that is confidently wrong, which is worse than a stale one. How often agents actually save when told to turned out to be a measurable question, with an uncomfortable answer, and it is in the harness chapter under [whether a harness saves its own state](/coding-agents#making-it-save).
+What is not solved is the capture. Nothing forces a save before a session ends, so it is still discipline rather than machinery. Miss one and the next read returns the previous state: stale, never corrupted, and nothing that was saved is lost. Failing in that direction is the argument for leaving it advisory rather than wiring in enforcement. A forced save could produce a handoff that is confidently wrong, which is worse than a stale one. How often agents actually save when told to turned out to be a measurable question, with an uncomfortable answer, and it is in the harness chapter under [whether a harness saves its own state](/coding-agents#making-it-save). The on-disk layout is published as the `working-state/1` specification, and keeping it clean across computers rests on respecting three separate transport routes: personal sync carries knowledge, briefs, foundations and handoffs; the project's own git repository carries code and harness entry files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`); and local machine wiring (MCP configuration, skills, hooks and API keys) travels by neither and is set up per computer.
 
 ## Does any of this change if you cannot read the code? {#for-non-developers}
 

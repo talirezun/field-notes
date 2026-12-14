@@ -8,7 +8,7 @@ summary: >
   The model writes the code. The harness decides what it sees, what it may
   touch, and when it stops. Most of the difference between a good session and
   a wasted one comes from the harness, not the model underneath it.
-updated: 2026-11-18
+updated: 2026-12-14
 sources:
   - title: "Blueprint of a Frontier Coding Agent"
     url: "https://talirezun.substack.com/p/blueprint-of-a-frontier-coding-agent"
@@ -73,6 +73,11 @@ sources:
     publication: "Substack"
     date: 2026-11-15
     sections: ["staying-current", "permissions"]
+  - title: "Knowledge Accumulates, State Supersedes: Structuring and Carrying Context for Multi-Session, Multi-Harness AI Agent Work"
+    url: "https://github.com/talirezun/the-curator/blob/main/research/articles/knowledge-accumulates-state-supersedes.md"
+    publication: "Research paper"
+    date: 2026-10-11
+    sections: ["staying-current", "making-it-save"]
 related: ["context-engineering", "orchestration"]
 tags: ["coding-agents", "developer-tools", "harness", "claude-code"]
 ---
@@ -195,7 +200,7 @@ The version-number discipline follows from the same logic. I stopped putting mod
 
 Not reliably, and the only way to know on yours is to measure it. Storing context was never the hard part, and reading it back is not hard either. The hard part is that state only exists if the agent saves it, and an agent with an instruction to save is not an agent that saves. On Claude Code, running headless, the installed skill on its own produced a saved handoff in zero runs out of four, with no error and nothing on screen to say it had not happened. A short instruction block pasted into the harness's own entry file took that to three of four. Adding lifecycle hooks took it to four of four.
 
-Those are my own measurements, taken in September 2026 against one release, four runs per arm. Small numbers, and I would rather publish them than a claim nobody checked. Another harness, which loads skills by itself, saved four of four either way. The model matters as well as the harness. Capable models read, save and re-read consistently in my measurements. Smaller ones do it less often, so if you run the discipline on a small model, check that the saves are actually landing.
+Those are my own measurements, taken in September 2026 against one release, four runs per arm, and published in the design study. Small numbers, and I would rather publish them than a claim nobody checked. OpenCode, which loads skills by itself, saved four of four either way in the same protocol. The model matters as well as the harness. Capable models read, save and re-read consistently in my measurements: in a follow-up test, one added sentence moved a frontier model from zero of eight to eight of eight on re-reading state when told to continue, while a smaller model showed no measurable change. In live cross-harness handovers between Claude Code and Antigravity on one Mac and across two, both directions worked once that re-read rule was in place. If you run the discipline on a smaller model, check that the saves and re-reads are actually landing.
 
 The hooks turned up findings you only get by running the thing. In the same headless mode the stop hook never fired at all, not once in six sessions. Without the hook, five of six save attempts ran a shell command named after the tool instead of calling the tool. Across the fourteen harnesses I track, eleven have some kind of lifecycle hook and they disagree about almost everything: three accept a hook that never fires, and one caps its session-end hook at three seconds, which is not long enough to finish a save. As of this writing one of those fourteen rows carries a real measurement and the other thirteen say not measured, in the product and in the documentation, until somebody runs the protocol on them.
 

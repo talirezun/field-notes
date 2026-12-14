@@ -8,7 +8,7 @@ summary: >
   The products I built and run, described in terms of what they do and what
   building them cost me. No architecture diagrams and no capability claims I
   cannot point at a published source for. Just the account.
-updated: 2026-11-18
+updated: 2026-12-14
 sources:
   - title: "The Curator"
     url: "https://github.com/talirezun/the-curator"
@@ -89,13 +89,18 @@ sources:
     publication: "Substack"
     date: 2026-11-16
     sections: ["the-curator", "what-it-cost"]
+  - title: "Constellation: An Answer You Can See"
+    url: "https://talirezun.substack.com/p/constellation-an-answer-you-can-see"
+    publication: "Substack"
+    date: 2026-12-09
+    sections: ["the-curator"]
 related: ["building-without-being-a-developer", "agent-memory", "product-websites"]
 tags: ["projects", "the-curator", "lumina", "build-log"]
 ---
 
 ## What is The Curator and why did I build it? {#the-curator}
 
-A local, open-source place for context to live, in three layers. Your brain: you drop a PDF, an article or a note into it, and it reads the source and writes an interlinked wiki, entity pages, concept pages and a summary page, that gets richer with every source rather than longer. Your team's brain: the same thing built collectively by a cohort, opt-in, without anyone handing over the rest of their notes. Your agents' brain: working state, where a build currently stands, written by an agent at the end of a session and read at the start of the next one, on whatever model, harness or machine that next session happens to be. Everything stays as plain markdown on your own machine, and an MCP server exposes all of it to any local MCP client as a set of twenty-four tools as of version 3.64.2, seven of which write. The line I use for it now is the context engine: your brain, your team's brain, your agents' brain. Since September 2026 it is a desktop app with a menu bar widget, and the product site is [mycurator.xyz](https://mycurator.xyz).
+A local, open-source place for context to live, in three layers. Your brain: you drop a PDF, an article or a note into it, and it reads the source and writes an interlinked wiki, entity pages, concept pages and a summary page, that gets richer with every source rather than longer. Your team's brain: the same thing built collectively by a cohort, opt-in, without anyone handing over the rest of their notes. Your agents' brain: working state, where a build currently stands, written by an agent at the end of a session and read at the start of the next one, on whatever model, harness or machine that next session happens to be. Everything stays as plain markdown on your own machine, and an MCP server exposes all of it to any local MCP client as a set of twenty-four tools, seven of which write. The line I use for it now is the context engine: your brain, your team's brain, your agents' brain. There are desktop apps for macOS and Windows, and the product site is [mycurator.xyz](https://mycurator.xyz).
 
 I did not build it as a product. I built it because I had a memory problem in my own work and nothing available solved it the way I wanted it solved.
 
@@ -105,11 +110,13 @@ Practical facts, and the ones people most often get wrong about it:
 
 **It needs an API key.** Google Gemini, Anthropic or OpenRouter. There is no version of this that does the ingestion on nothing, and I would rather say that plainly than let a "runs entirely locally" impression stand. Gemini has a free tier, and it is enough for a first second brain: my students build theirs on it without paying anything. It is rate-limited, so very large batches go slower. On a paid key, moderate solo use runs around five euros a month. Local models are not available yet. The provider row exists in Settings and is marked unavailable, and the MCP bridge needing no network of its own is a different thing from that.
 
-**On a Mac it is a downloadable app; on Windows and Linux it is the same code run as a local server you open in the browser.** The Mac app is not notarised yet, so macOS asks you to allow it, and that is on my list. Elsewhere it is clone and `npm install` on Node 18 or newer, and it runs on `localhost:3333`. Obsidian opens the same folder natively, so the graph view comes free. Wiring the bridge into a harness still means pasting a block into that harness's configuration. Your coding agent can do it for you, and `my-curator doctor` tells you whether it actually took.
+**On macOS and Windows it is a downloadable desktop app; on Linux it is the same code run as a local server you open in the browser.** Neither desktop app has a developer ID yet, so macOS or Windows asks you to allow it the first time, and that is on my list. On Linux (or as a manual fallback) it is clone and `npm install` on Node 18 or newer, and it runs on `localhost:3333`. Obsidian opens the same folder natively, so the graph view comes free. Wiring the bridge into a harness still means pasting a block into that harness's configuration. Your coding agent can do it for you, and `my-curator doctor` tells you whether it actually took.
 
 It is live and actively developed. The collaborative Shared Brain layer is still beta and I would not describe it otherwise.
 
 In November 2026 it learned to keep the details as well as the ideas: a data-heavy document now gets a Key Facts section with every important figure copied exactly as written, and a newer document updates the older page while keeping the old value beside the new one. Chapter two has the before and after, and the verification chapter has what it took to ship without breaking anything that already worked.
+
+In December 2026 (version 4.14.0) it gained Constellation, a three-dimensional map sitting beside Ask that lights up the exact pages an answer read and quoted without an extra AI call, alongside a two-step Ask planner built for wikis of several thousand pages, lasso selection to query one cluster at a time, and a Simple/Pro view toggle. That release also marked the shift from a personal note store into a daily research instrument.
 
 What went wrong is in chapter two in detail, so briefly here: early versions produced duplicate ghost pages once a wiki got large, the same entity spawning three near-identical files. A shared-brain release nearly shipped a bug that could have silently emptied a collective wiki while reporting success. And my own test suite was, for a while, writing test data into real user knowledge folders because a directory resolver preferred the production configuration over the test override. That last one is the most embarrassing thing in this chapter and it belongs here rather than buried.
 
