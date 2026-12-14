@@ -2,14 +2,14 @@
 title: "About Field Notes"
 slug: "about"
 description: "Who wrote this, where the material comes from, how it is sourced and licensed, and what it deliberately leaves out."
-updated: 2026-10-29
+updated: 2026-12-14
 navOrder: 3
 ---
 
 ## What this is
 
 Field Notes is the edited, topical surface of a personal knowledge graph. I have
-published roughly forty long-form articles, taught this material to executive
+published more than fifty long-form articles, taught this material to executive
 cohorts, and shipped software as someone who is not a developer. This site is
 what I know, reorganised by subject instead of by date.
 

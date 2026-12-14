@@ -5,7 +5,7 @@ import CopyBlock from '../components/CopyBlock.astro';
 import Downloads from '../components/Downloads.astro';
 import { LINKS, SITE_URL, AUTHOR, isoDate } from '../lib/site';
 
-const updated = new Date('2026-08-20T00:00:00Z');
+const updated = new Date('2026-12-14T00:00:00Z');
 const path = '/the-curator';
 
 const description =
@@ -142,8 +142,10 @@ const schema = {
 
       <p>
         All of it is plain markdown in a folder you chose. Any editor opens it, Obsidian
-        draws the graph, and your own private GitHub repo syncs it. There is no database,
-        no proprietary format, and no service of mine anywhere in the picture.
+        draws the graph, Constellation puts an interactive 3D map beside Ask so you can
+        see every page an answer read and quoted, and your own private GitHub repo syncs
+        it. There is no database, no proprietary format, and no service of mine anywhere
+        in the picture.
       </p>
 
       <p class="caveat">
@@ -219,10 +221,10 @@ const schema = {
     <section class="measure stack-4" aria-labelledby="install">
       <RuleLabel as="h2" label="Install" id="install" />
       <p>
-        The friendlier version of this, with the download and the Windows and Linux setup
-        side by side, is the Quick start on
-        <a href={LINKS.curatorSite} target="_blank" rel="noopener">mycurator.xyz</a>. The
-        commands are the same. On macOS, one line:
+        Desktop apps for macOS and Windows are available on
+        <a href={LINKS.curatorSite} target="_blank" rel="noopener">mycurator.xyz</a>
+        (neither is signed with a developer ID yet, so your operating system will ask you
+        to allow it the first time). On macOS, you can also install in one line:
       </p>
       <CopyBlock
         label="macOS"
@@ -233,9 +235,8 @@ const schema = {
         you would with anyone else's install script.
       </p>
       <p>
-        On Windows and Linux it is a manual setup, and the Node server runs anywhere Node
-        18 or newer runs. Only the one-line installer and the Dock app are macOS specific.
-        Clone the repo,
+        On Linux (or as a manual fallback on any platform), the Node server runs anywhere
+        Node 18 or newer runs. Clone the repo,
         <code>npm install</code>, <code>node src/server.js</code>, then open
         <code>localhost:3333</code>. The canonical steps are in the repo:
       </p>
@@ -327,10 +328,10 @@ const schema = {
           in it.
         </li>
         <li>
-          <strong>Local models are not available yet.</strong> The setting exists and is
-          marked unavailable. The OpenRouter adapter speaks an OpenAI-compatible wire
-          format, which is groundwork for running things locally later rather than a
-          capability today.
+          <strong>Local models do not power the app's own calls yet.</strong> The setting
+          exists and is marked unavailable, so ingestion and in-app Ask still need a cloud
+          API key from Gemini, Anthropic or OpenRouter. A local open-weight model running
+          through OpenCode or LM Studio can still read your wiki over the MCP bridge.
         </li>
         <li>
           <strong>Stored state is data, not orders.</strong> A file can arrive over sync

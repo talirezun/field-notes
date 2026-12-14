@@ -9,7 +9,7 @@ summary: >
   trade is line-level control. What you need in exchange is judgement about
   systems, an honest test loop, and the discipline to verify what you cannot
   read.
-updated: 2026-11-18
+updated: 2026-12-14
 sources:
   - title: "Chasing Jarvis: Can Technically Sophisticated Non-Programmers Deploy SaaS Applications Using AI Coding Agents?"
     url: "https://talirezun.com/download/chasing-jarvis-can-technically-sophisticated-non-programmers-deploy-saas-applications-using-ai-coding-agents/"
@@ -58,6 +58,11 @@ sources:
     publication: "Substack"
     date: 2026-10-30
     sections: ["who-this-is-for", "the-centaur-model"]
+  - title: "Between Progress and Precaution"
+    url: "https://talirezun.substack.com/p/between-progress-and-precaution"
+    publication: "Substack"
+    date: 2026-12-01
+    sections: ["the-centaur-model"]
 related: ["coding-agents", "context-engineering", "product-websites"]
 tags: ["non-developer", "centaur", "product", "practice"]
 ---
@@ -109,6 +114,8 @@ The older evidence is from chess, and it is the one I teach with. After Deep Blu
 Now the caveat, which matters more than the evidence.
 
 The word gets watered down. It becomes a slogan for keeping people in roles where they no longer add value, or a polite cover for automating everything and calling the leftover supervision "collaboration." Neither is the thing. The discipline is to identify precisely which decisions get better when a human makes them, and to stop defending the ones that do not.
+
+There is a second boundary worth keeping sharp as models accelerate. A human expert working with AI is a different thing from AI building the next AI with no human in the loop. Keeping humans meaningfully involved is not a brake on progress. In my own builds it is where most of the value is created, and it is also the condition for staying free with these tools rather than handing the steering wheel to an opaque loop.
 
 And there is a counterweight in the research that I cite in my own work and should not leave out here. A separate industry study found that a twenty-five percent increase in AI adoption correlated with a seven point two percent decrease in delivery stability. Individual productivity gains do not automatically become better software delivery. Both findings can be true: the individual gets faster, and the system around them gets less stable, because the system was not redesigned around the new speed. That is a chapter of its own, further on.
 

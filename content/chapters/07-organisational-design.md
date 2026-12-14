@@ -8,7 +8,7 @@ summary: >
   Most AI initiatives fail on org design rather than on technology. The work
   lands in a team with no mandate, no budget for failure, and no route to the
   people whose processes would have to change for any of it to matter.
-updated: 2026-08-20
+updated: 2026-12-14
 sources:
   - title: "Building the Organization of Tommorow: An Open-Source Framework and Playbook for Partner-Run, AI-Augmented Organisations"
     url: "https://talirezun.com/download/building-the-organization-of-tommorow/"
@@ -40,6 +40,11 @@ sources:
     publication: "Substack"
     date: 2026-06-28
     sections: ["teaching-it"]
+  - title: "Two Worlds of Code: The Gap Between AI Agent Orchestration and Legacy Development"
+    url: "https://talirezun.substack.com/p/two-worlds-of-code-the-gap-between"
+    publication: "Substack"
+    date: 2026-04-25
+    sections: ["where-it-fails"]
 related: ["ai-sovereignty", "agent-memory"]
 tags: ["organisational-design", "change", "leadership", "adoption"]
 ---
@@ -63,6 +68,8 @@ Two findings that get read as technophobia and are not.
 Developers refuse AI assistance for specific things at high rates: around three quarters decline it for deployment and monitoring, around seven in ten for project planning. That is not fear. Those are precisely the tasks where an error is expensive, the context requirement is highest, and accountability is clearest. The refusal is rational and worth listening to rather than overriding.
 
 And AI assistance improves delivery only where the surrounding engineering discipline already exists. With mature continuous integration, code review and observability, it lifts deployment frequency and lead time. Without them, it accelerates the production of bugs. The tool amplifies the system it lands in, which is a general principle disguised as an engineering finding.
+
+The same friction shows up whenever an AI-orchestrated build collides with a traditional engineering team. The two worlds run on different rhythms: an orchestrated build moves in days through living specifications and parallel worker agents, while legacy teams operate around sprints, ticket queues and manual review cycles built for human typing speed. Even when the software works, the handoff between those two cadences creates organisational friction unless someone deliberately bridges business requirements, specification and review.
 
 The practical consequence for anyone running a programme: capture a baseline before you start, run a genuine pilot with a slice of the team rather than a mandate to everyone, and plan for a resistance plateau measured in a year or more rather than a quarter. My own reading of the ninety-five percent figure is that a large share of it is teams that gave up after the first disappointing pilot, which is a different failure from the one the number is usually used to describe.
 
