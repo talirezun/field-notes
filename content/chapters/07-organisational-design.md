@@ -8,7 +8,7 @@ summary: >
   Most AI initiatives fail on org design rather than on technology. The work
   lands in a team with no mandate, no budget for failure, and no route to the
   people whose processes would have to change for any of it to matter.
-updated: 2026-12-14
+updated: 2026-12-17
 sources:
   - title: "Building the Organization of Tommorow: An Open-Source Framework and Playbook for Partner-Run, AI-Augmented Organisations"
     url: "https://talirezun.com/download/building-the-organization-of-tommorow/"
@@ -45,6 +45,11 @@ sources:
     publication: "Substack"
     date: 2026-04-25
     sections: ["where-it-fails"]
+  - title: "First Steps Towards the Software Factory; When AI Agents From Different Labs Learn to Work Together"
+    url: "https://talirezun.substack.com/p/first-steps-towards-the-software"
+    publication: "Substack"
+    date: 2026-12-17
+    sections: ["where-it-fails"]
 related: ["ai-sovereignty", "agent-memory"]
 tags: ["organisational-design", "change", "leadership", "adoption"]
 ---
@@ -70,6 +75,10 @@ Developers refuse AI assistance for specific things at high rates: around three 
 And AI assistance improves delivery only where the surrounding engineering discipline already exists. With mature continuous integration, code review and observability, it lifts deployment frequency and lead time. Without them, it accelerates the production of bugs. The tool amplifies the system it lands in, which is a general principle disguised as an engineering finding.
 
 The same friction shows up whenever an AI-orchestrated build meets a traditional engineering team. The two run on different rhythms: an orchestrated build moves in days through a full specification, parallel worker agents and review agents behind every worker, while a traditional team is organised around a human project lead, sprints and tickets. The outputs can coexist. The processes cannot, at the level of rhythm or of documentation. What I think closes the gap is a role that does not have a good name yet: someone who speaks both the language of business requirements and the language of context engineering.
+
+That does not mean throwing away Jira or Linear. They sit at different altitudes: Jira or Linear is the intake (portfolio, product, sprints, story points, SLAs and compliance for managers and product owners), an agent coordination store like The Curator is the execution engine (foundations, brief, living spec, agent tasks, handoffs and traps for developers and their harnesses), and GitHub remains the source of truth for branches, pull requests, CI and merges. The loop connects them without merging their concerns: an orchestrator reads a Jira story over MCP and breaks it into local agent tasks, builders open pull requests referencing the Jira key, and GitHub moves the ticket on merge.
+
+In practice the boundary scales by squad rather than by whole company: a solo developer inside a Jira company keeping harness instruction files local-only; a squad of two to six sharing one private repository per squad (never fifty people in one, because one orchestrator is a bottleneck and read trust inside a shared task repo is flat); a larger organisation keeping Jira at program level and attaching a read-only company brain of approved decisions and standards to each squad; and regulated teams enforcing cross-lab review and human merges on security, payments and schema changes. As of December 2026, solo cross-lab orchestration is proven live, while multi-person Team projects have not yet been live-tested with two real people.
 
 The practical consequence for anyone running a programme: capture a baseline before you start, run a genuine pilot with a slice of the team rather than a mandate to everyone, and plan for a resistance plateau measured in a year or more rather than a quarter. My own reading of the ninety-five percent figure is that a large share of it is teams that gave up after the first disappointing pilot, which is a different failure from the one the number is usually used to describe.
 

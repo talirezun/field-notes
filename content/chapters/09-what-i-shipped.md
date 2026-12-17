@@ -8,7 +8,7 @@ summary: >
   The products I built and run, described in terms of what they do and what
   building them cost me. No architecture diagrams and no capability claims I
   cannot point at a published source for. Just the account.
-updated: 2026-12-14
+updated: 2026-12-17
 sources:
   - title: "The Curator"
     url: "https://github.com/talirezun/the-curator"
@@ -94,6 +94,11 @@ sources:
     publication: "Substack"
     date: 2026-12-09
     sections: ["the-curator"]
+  - title: "First Steps Towards the Software Factory; When AI Agents From Different Labs Learn to Work Together"
+    url: "https://talirezun.substack.com/p/first-steps-towards-the-software"
+    publication: "Substack"
+    date: 2026-12-17
+    sections: ["the-curator"]
 related: ["building-without-being-a-developer", "agent-memory", "product-websites"]
 tags: ["projects", "the-curator", "lumina", "build-log"]
 ---
@@ -108,15 +113,17 @@ Practical facts, and the ones people most often get wrong about it:
 
 **It is MIT, mostly.** The app is MIT and free to use, fork and modify. Ten Shared Brain backend files are source-available under a separate licence, free for personal, educational and research use, and they convert to MIT two years after each release.
 
-**It needs an API key.** Google Gemini, Anthropic or OpenRouter. There is no version of this that does the ingestion on nothing, and I would rather say that plainly than let a "runs entirely locally" impression stand. Gemini has a free tier, and it is enough for a first second brain: my students build theirs on it without paying anything. It is rate-limited, so very large batches go slower. On a paid key, moderate solo use runs around five euros a month. Local models are not available yet. The provider row exists in Settings and is marked unavailable, and the MCP bridge needing no network of its own is a different thing from that.
+**It needs an API key for wiki ingestion and Ask.** Google Gemini, Anthropic or OpenRouter. There is no version of this that does the ingestion on nothing, and I would rather say that plainly than let a "runs entirely locally" impression stand. If you only use the agents' working-state layer (`I only use agents` in Setup), no API key is needed. Gemini has a free tier, and it is enough for a first second brain: my students build theirs on it without paying anything. It is rate-limited, so very large batches go slower. On a paid key, moderate solo use runs around five euros a month. Local models are not available yet. The provider row exists in Settings and is marked unavailable, and the MCP bridge needing no network of its own is a different thing from that.
 
-**On macOS and Windows it is a downloadable desktop app; on Linux it is the same code run as a local server you open in the browser.** Neither desktop app has a developer ID yet, so macOS or Windows asks you to allow it the first time, and that is on my list. On Linux (or as a manual fallback) it is clone and `npm install` on Node 18 or newer, and it runs on `localhost:3333`. Obsidian opens the same folder natively, so the graph view comes free. Wiring the bridge into a harness still means pasting a block into that harness's configuration. Your coding agent can do it for you, and `my-curator doctor` tells you whether it actually took.
+**On macOS and Windows it is a downloadable desktop app; on Linux it is the same code run as a local server you open in the browser.** Neither desktop app has a developer ID yet, so macOS or Windows asks you to allow it the first time, and that is on my list. On Linux (or as a manual fallback) it is clone and `npm install` on Node 18 or newer, and it runs on `localhost:3333`. Obsidian opens the same folder natively, so the graph view comes free. Connecting major harnesses (Claude app, Claude Code, Codex, Antigravity and OpenCode) is now one press with preview and Undo inside Setup, with a copyable prompt for other harnesses and `my-curator doctor` to check what actually took.
 
 It is live and actively developed. The collaborative Shared Brain layer is still beta and I would not describe it otherwise.
 
 In November 2026 it learned to keep the details as well as the ideas: a data-heavy document now gets a Key Facts section with every important figure copied exactly as written, and a newer document updates the older page while keeping the old value beside the new one. Chapter two has the before and after, and the verification chapter has what it took to ship without breaking anything that already worked.
 
 In December 2026 (version 4.14.0) it gained Constellation, a three-dimensional map sitting beside Ask that lights up the exact pages an answer read and quoted without an extra AI call, alongside a two-step Ask planner built for wikis of several thousand pages, lasso selection to query one cluster at a time, and a switch between a Simple view and a Pro view.
+
+By mid-December 2026 (versions 4.18 to 4.19.0), the agents' brain layer added a fast lane that syncs handoffs and tasks between open apps in about two minutes, multi-harness orchestration around a living `SPEC.md` with six task states, and Team projects sharing one private repository per squad. Solo cross-computer, cross-lab orchestration was proven live in experiment BL-0026 (chapter five); Team projects with two real people have not yet been live-tested, and an audit-discovered sync bug when renaming the same project on two computers is queued for v4.20.0.
 
 What went wrong is in chapter two in detail, so briefly here: early versions produced duplicate ghost pages once a wiki got large, the same entity spawning three near-identical files. A shared-brain release nearly shipped a bug that could have silently emptied a collective wiki while reporting success. And my own test suite was, for a while, writing test data into real user knowledge folders because a directory resolver preferred the production configuration over the test override. That last one is the most embarrassing thing in this chapter and it belongs here rather than buried.
 

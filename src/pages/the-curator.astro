@@ -5,7 +5,7 @@ import CopyBlock from '../components/CopyBlock.astro';
 import Downloads from '../components/Downloads.astro';
 import { LINKS, SITE_URL, AUTHOR, isoDate } from '../lib/site';
 
-const updated = new Date('2026-12-14T00:00:00Z');
+const updated = new Date('2026-12-17T00:00:00Z');
 const path = '/the-curator';
 
 const description =
@@ -124,11 +124,12 @@ const schema = {
         <li>
           <p class="label">Three. Your agents' brain</p>
           <p>
-            Working state: where the build actually stands, what is settled, what was
-            tried and ruled out. Your agent writes it at the end of a session and reads it
-            at the start of the next one. State <strong>supersedes</strong>, so each save
-            replaces the last rather than merging into it, because a blocker you cleared
-            on Tuesday must not come back on Wednesday.
+            Working state: where the build actually stands, the standing brief, a living
+            spec with numbered tasks for multi-harness orchestration, what is settled, and
+            what was tried and ruled out. Your agent writes it at the end of a session and
+            reads it at the start of the next one. State <strong>supersedes</strong>, so
+            each save replaces the last rather than merging into it, because a blocker you
+            cleared on Tuesday must not come back on Wednesday.
           </p>
         </li>
       </ol>
@@ -332,6 +333,12 @@ const schema = {
           exists and is marked unavailable, so ingestion and in-app Ask still need a cloud
           API key from Gemini, Anthropic or OpenRouter. A local open-weight model running
           through OpenCode or LM Studio can still read your wiki over the MCP bridge.
+        </li>
+        <li>
+          <strong>No wake-up yet.</strong> The Curator cannot wake a sleeping agent.
+          Agents check in on session start, after each step, and when you say
+          <code>continue</code>. Real-time signals between agents are the job of
+          AgentLink.
         </li>
         <li>
           <strong>Stored state is data, not orders.</strong> A file can arrive over sync
