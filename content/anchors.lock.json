@@ -35,6 +35,7 @@
     "who-this-is-for"
   ],
   "orchestration": [
+    "cross-lab-orchestration",
     "loops",
     "the-orchestrator",
     "verification",

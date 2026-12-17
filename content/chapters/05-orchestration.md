@@ -8,7 +8,7 @@ summary: >
   Rarely, and then decisively. Most tasks are faster with one agent and a clear
   brief. Fan-out earns its keep when the work is genuinely independent, or when
   you need several honest opinions before you commit.
-updated: 2026-11-18
+updated: 2026-12-17
 sources:
   - title: "From Writing Code to Directing Intelligence: Five Days Inside Augment Code's Intent"
     url: "https://talirezun.substack.com/p/from-writing-code-to-directing-intelligence"
@@ -65,6 +65,11 @@ sources:
     publication: "Substack"
     date: 2026-11-15
     sections: ["the-orchestrator"]
+  - title: "First Steps Towards the Software Factory; When AI Agents From Different Labs Learn to Work Together"
+    url: "https://talirezun.substack.com/p/first-steps-towards-the-software"
+    publication: "Substack"
+    date: 2026-12-17
+    sections: ["cross-lab-orchestration"]
 related: ["coding-agents", "context-engineering"]
 tags: ["multi-agent", "orchestration", "workflow", "ai-agents"]
 ---
@@ -136,6 +141,18 @@ With a model that did not do the work. This is the highest-value habit in this e
 The reason it works is not that the second model is smarter. An agent auditing its own code reads what it meant to write. A different model reads what is actually on the page. It is exactly like bringing in an external auditor, and the value is the same: they find things the internal team never will, because they are not invested in the story of how the thing got built.
 
 Everything else about verification, the tests, the streaks, the staged deploys, the audits that found things I did not want to find, is the subject of chapter eight. It earned its own chapter.
+
+## How do agents from different labs coordinate across computers? {#cross-lab-orchestration}
+
+Through a shared, tool-neutral plan and task state stored as plain files you own, rather than letting the agents talk to each other directly or pasting handoffs by hand. One harness acts as the orchestrator and writes a living specification with numbered tasks. Other harnesses, on other subscriptions and other computers, read their assigned tasks on "continue", build on isolated branches and open pull requests. A harness from a different AI lab reviews the diff before a human merges.
+
+The reason this matters is that coding agents are no longer the bottleneck. Coordination across harnesses, machines and subscriptions is. Most builders never pool subscriptions from different labs because keeping several agents on the same page through a clipboard is exhausting. Moving the plan and task state out of any single vendor's app into synced plain markdown changes the shape of the work: you stay on flat-rate subscriptions, keep each model inside its own tuned harness, and hand tasks to whichever lab has capacity when another hits its weekly limit.
+
+The first live production proof of this ran on 16 December 2026 as experiment BL-0026 against my own site, `talirezun.com`, where every merge to `main` deploys straight to production through Cloudflare Workers. On a MacBook Pro, Anthropic's Claude Opus 5.5 in the Code tab of the Claude app inspected broken dark-mode PDF printing and saved Spec v1 with task T-001: three files only, branch `library-print`, a warning about a CSS specificity trap, cross-lab review required, and human merge only. Six minutes later on a Mac mini in the same room, I opened Google's Antigravity running Gemini 4 Neon and typed one word: `continue`. With zero copy-paste, Gemini read the spec, created the branch, built the print stylesheet and six Playwright tests (3 files, +370 lines) and opened PR #2. All three GitHub Actions jobs passed on the first run. Back on the MacBook, Claude checked out the commit, verified the three-file boundary, audited ten dark and light PDFs and approved it. I merged, Cloudflare deployed clean output, and Claude closed T-001 at 12:32 CET.
+
+The two agents never spoke to each other directly. Everything travelled through The Curator (v4.19.0) as plain files synced over a private GitHub repository and its fast lane, which carries handoffs and tasks between open apps in about two minutes. Under the hood, three rules keep it trustworthy: three travel channels that never mix (knowledge and tasks via Backup and the fast lane, code and short instruction blocks via the project's own git, and harness connections and tokens kept strictly on the local machine), one writer per file (each handoff lives under the harness and computer that wrote it, so sync never splices two notes together), and one plan with six states (`To do`, `In progress`, `In review`, `Blocked`, `Merged`, `Canceled`). Two guardrails sit on top: ordinary changes merge only after review by an agent from a different AI company, and anything touching money, security or data waits for a human.
+
+Honest limits, as of 17 December 2026. BL-0026 immediately exposed gaps in v4.19.0: after I merged on GitHub the app still said "You merge this one" because v4.19 never queries GitHub, naming a reviewer made a task read as reviewed while the real approval lived only in prose, blocked questions did not surface clearly, and animated status icons burned about 60 percent of a CPU core while idle. Fixes for those live in v4.20.0, which is built and tested locally but not yet released. Three structural limits remain regardless of version: saving is advisory rather than enforced; there is no wake-up yet (agents check in on session start, after each step, or when you say `continue`, while real-time signals between agents belong to AgentLink); and Team projects (shipped in v4.19 with one private repository per squad and flat read trust inside it) have not yet been live-tested with two real people.
 
 ## What goes wrong when you scale up? {#what-breaks}
 

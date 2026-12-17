@@ -8,7 +8,7 @@ summary: >
   Context engineering is the continuous work of deciding what an agent sees,
   and when. It runs through every phase of a build rather than just the first
   one, and it is where most agent work quietly fails.
-updated: 2026-12-14
+updated: 2026-12-17
 sources:
   - title: "Behind the Curtain: The Three-Phase Process I Use to Build Every AI-Coded Product"
     url: "https://talirezun.substack.com/p/behind-the-curtain-the-three-phase"
@@ -72,6 +72,11 @@ sources:
     publication: "Research paper"
     date: 2026-10-11
     sections: ["what-to-load", "continuity"]
+  - title: "First Steps Towards the Software Factory; When AI Agents From Different Labs Learn to Work Together"
+    url: "https://talirezun.substack.com/p/first-steps-towards-the-software"
+    publication: "Substack"
+    date: 2026-12-17
+    sections: ["how-it-fails"]
 related: ["agent-memory", "coding-agents"]
 tags: ["context-engineering", "ai-agents", "methodology"]
 ---
@@ -173,6 +178,8 @@ Silence is the thing to internalise. Early on I watched a tool call fail and the
 Four sources of drift, in the order I hit them most often.
 
 **The window fills.** Code accumulates, documentation accumulates, your own messages accumulate. A two hundred thousand token window sounds generous until you spend a focused afternoon in one, and then it is gone. My working rule is that I start planning the handover at around eighty percent, because past that the quality degrades before you notice it degrading. I watch the context indicator the way a pilot watches the fuel gauge.
+
+Automatic context compression, sometimes called compaction, does not rescue you from this. When a harness summarises the conversation and drops the details, you lose visibility into what the agent still knows and what quietly vanished. You have stopped controlling the context. In Claude Code and the Claude app I switch automatic compaction off and migrate deliberately with a handoff I trust; in Antigravity I have not found a way to disable it yet, and it compacts at around 250,000 tokens.
 
 **Position, not just volume.** The research I have seen reported on this says model performance drops by more than thirty percent when the important content sits in the middle of the window rather than at either end. I have not run that test myself, so take it as reported rather than verified here, but it matches what I feel in long sessions and it produces a simple rule: important context goes at the beginning or the end, never buried in the middle.
 
